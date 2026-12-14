@@ -1,0 +1,113 @@
+1. The complete prompt you submitted to the AI chatbot.
+
+You are a Python programming tutor.  I am a beginning Python programmer working with penguin species counts.  Identify the two logic errors in the Python code listed below.  The total should be 342, and Adelie should have the largest count.  Give a brief explanation of each error and the corrected Python statements.
+
+
+# PalmerPenguinsM15.py
+# Name
+# 12/13/2026
+# Module 15 Lab and Programming Assignment
+
+# Palmer Penguins species data
+species = ["Adelie", "Chinstrap", "Gentoo"]
+counts = [151, 68, 123]
+
+print("Palmer Penguins Analysis")
+print()
+
+# Calculate the total number of penguins
+total = counts[0] + counts[1]
+
+# Find the species with the largest count
+largest_index = counts.index(min(counts))
+largest_species = species[largest_index]
+largest_count = counts[largest_index]
+
+# Calculate the percentage of the largest species
+percentage = largest_count / total * 100
+
+# Display the results
+print("Total penguins:", total)
+print("Largest species:", largest_species)
+print("Largest count:", largest_count)
+print(f"Percentage of total: {percentage:.2f}%")
+
+
+
+2. The AI chatbot's response identifying the errors and suggesting corrections.
+
+There are two logic errors in your Python code.
+1. Incorrect calculation of the total number of penguins
+Original statement:
+total = counts[0] + counts[1]
+
+
+
+Explanation: The statement only adds the first two species counts (Adelie and Chinstrap). It leaves out Gentoo, which results in an incorrect total of 219 instead of 342.
+
+Corrected statement:
+total = counts[0] + counts[1] + counts[2]
+
+
+
+2. Finding the smallest count instead of the largest count
+Original statement:
+largest_index = counts.index(min(counts))
+
+
+
+Explanation: The min() function finds the smallest number in the list. Since we want to identify the species with the largest count, we need to use the max() function instead.
+
+Corrected statement:
+largest_index = counts.index(max(counts))
+
+
+
+Corrected Python statements together
+Replace the two incorrect statements with:
+# Calculate the total number of penguinstotal = counts[0] + counts[1] + counts[2]# Find the species with the largest countlargest_index = counts.index(max(counts))
+
+
+
+Expected results
+Total penguins
+
+342
+
+
+Largest species
+
+Adelie
+
+
+Largest count
+
+151
+
+
+Percentage of total
+
+44.15%
+
+
+Beginner Python tip:
+- min() finds the smallest value in a list.
+- max() finds the largest value in a list.
+- counts.index() finds the position of a particular value in a list.
+These corrections will allow your program to calculate the correct total and identify Adelie as the species with the largest population.
+
+
+
+3. Your answers to the three questions in Part 4.
+
+1. Did the AI correctly identify both logic errors? Explain briefly.
+
+Yes, the AI did correctly identify both logic errors. It first found the incorrect calculation of the total number of penguins. The AI explained the original statement only adds the first two species and not the third thereby giving an incorrect total. Secondly, it identifies the other logic error of using min () instead of max () to find the largest species count. The suggested corrections in code did indeed fix both logic errors in the Python code.
+
+2. Why is it important to verify AI-generated code instead of assuming that its suggestions are correct?
+
+It is important to always verify AI-generated code because as most AI disclaimers suggest AI can make mistakes. A poorly worded prompt or missing context could lead to the wrong or undesired response from the AI.
+
+3. What is one potential risk of using AI-generated programming solutions without reviewing them?
+
+A major risk of using AI-generated code without reviewing it is using it in a mission-critical system or program. If the code contains bugs or security vulnerabilities, they could go unnoticed until they cause serious failures or expose the system to attack.
